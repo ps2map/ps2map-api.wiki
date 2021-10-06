@@ -104,8 +104,8 @@ def map_grid_limits(map_size: int, lod: int) -> Tuple[int, int]:
 
 This format documentation was compiled while writing my own tile rendering engine in TypeScript.
 
-This component handles the generic tile-rendering side of things (placing them on the canvas, zooming, etc.):
+This component handles the generic tile-rendering side of things (placing them on the canvas, zooming, etc.):  
 [map-engine/tile-layer.ts](https://github.com/leonhard-s/ps2-map-viewer/blob/1c1428277283abf4c83f8a98c80a8fe9d17b924a/src/map-engine/tile-layer.ts)
 
-The parts specific to how PlanetSide 2 handles its terrain tiles reside in their own file:
+The parts specific to how PlanetSide 2 handles its terrain tiles reside in their own file:  
 [layers/terrain-layer.ts](https://github.com/leonhard-s/ps2-map-viewer/blob/1c1428277283abf4c83f8a98c80a8fe9d17b924a/src/layers/terrain-layer.ts)
