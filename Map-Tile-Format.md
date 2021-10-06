@@ -6,9 +6,7 @@ Related links:
 - [PS2 Map Viewer](https://github.com/leonhard-s/ps2-map-viewer/blob/main/src/layers/terrain-layer.ts) &nbsp;--&nbsp; A TypeScript implementation for client-side handling of PS2 map tiles.
 - [Merged Map Assets](https://github.com/cooltrain7/Planetside-2-API-Tracker/tree/master/Maps) &nbsp;--&nbsp; All map tiles for a given map and LOD merged into a single PNG.
 
-## Overview
-
-### Level of Detail (LOD)
+## Level of Detail (LOD)
 
 The maps in PlanetSide 2 come in multiple resolutions depending on the zoom level. This is referred to as the map asset's "level of detail" or LOD.
 
@@ -16,7 +14,7 @@ Every map has four levels of detail, regardless of the physical size of the map 
 
 For Indar's map, this means that the total resolution of all tiles for LOD 0 is 8192px, 4096px for LOD 1, 2048px for LOD 2, and 1024px for LOD 3.
 
-### Map Sizes
+## Map Sizes
 
 At their base size (i.e. LOD 0), one pixel on the map corresponds to 1 metre in the game.
 
@@ -42,7 +40,7 @@ The following table lists all currently available zones, along with the texture 
 
 *\* The in-game tiles' size is 256 pixels, regardless of map resolution. Since the nominal tile size for these small maps is less than the actual map tiles, the tile contents only take up 1/4 of the image.*
 
-### Tile Asset Naming Scheme
+## Tile Asset Naming Scheme
 
 The game tiles are named according to the following pattern:
 
@@ -52,13 +50,13 @@ The game tiles are named according to the following pattern:
 - **`coordX`, `coordY`**&nbsp; Tile coordinates for this tile. Note that these are always padded to 3 characters length, with the first character being either a leading 0 (for positive values) or a minus sign.
 - **`level_of_detail`**&nbsp; The LOD of the tile asset, 0 through 3.
 
-### Coordinate Grid
+## Coordinate Grid
 
 Map tiles are arranged in their own indexed coordinate grid.
 
 This section outlines the basic building blocks required to navigate this grid for all map sizes and LODs.
 
-#### Grid Step Size
+### Grid Step Size
 
 The step size (i.e. the distance between two grid positios) primarily depends on the current LOD value, with an increment in the LOD resulting in a doubling of step size as the size of each tile also doubled.
 
@@ -77,7 +75,7 @@ def map_step_size(map_size: int, lod: int) -> int:
     return 32
 ```
 
-#### Tile Count
+### Tile Count
 
 A helper function for the number of tiles required to display a given map and LOD.
 
@@ -86,7 +84,7 @@ def map_tile_count(map_size: int, lod: int) -> int:
     return math.ceil(4 ** (math.floor(math.log2(map_size)) - 8 - lod))
 ```
 
-#### Grid Limits
+### Grid Limits
 
 The minimum and maximum coordinate of the grid, along with the step size, are required to iterate over its indices.
 
